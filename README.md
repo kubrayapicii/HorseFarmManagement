@@ -37,5 +37,11 @@ Sistem atları, binicileri, ahır bölmelerini (boksları), yem hesabını, vete
 ## Durum
 🚧 Geliştirme aşamasında
 
+- 🎯 İlk çalışan sürüm: 15.11.2026
+- 🏁 Hedef tamamlanma tarihi: 22.11.2026 
+
+- Projeyi iki haftaya böldüm: 1. hafta temel sürüm, 2. hafta genişletme.
+- Ara hedef: 15.11.2026, final hedefi: 22.11.2026
+
 ## Geliştirici
 Kübra Yapıcı - Acun Medya Akademi Backend Eğitimi

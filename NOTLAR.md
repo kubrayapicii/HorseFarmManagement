@@ -19,3 +19,7 @@ Bu dosyada projeyi geliştirirken her gün ne yaptığımı, ne öğrendiğimi v
 
 **Nerede takıldım:**
 - README.md'yi yanlışlıkla klasör olarak oluşturdum. Yanındaki ok işaretinden klasör olduğunu anladım, silip "New File" ile tekrar oluşturdum. Push sırasında ‘Invalid username or token’ hatası aldım; Keychain’deki eski GitHub token’ını silip VS Code’un GitHub girişiyle tekrar gönderdim.
+
+**Plan:**
+- Projeyi iki haftaya böldüm: 1. hafta temel sürüm, 2. hafta genişletme.
+- Ara hedef: 15.11.2026, final hedefi: 22.11.2026.
