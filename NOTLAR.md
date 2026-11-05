@@ -1,0 +1,21 @@
+# 📒 Geliştirme Notları
+
+Bu dosyada projeyi geliştirirken her gün ne yaptığımı, ne öğrendiğimi ve nerede takıldığımı not alıyorum.
+
+---
+
+## Gün 1 - 05.11.2026
+
+**Ne yaptım:**
+- Projeyi `dotnet new console --use-program-main` komutuyla oluşturdum.
+- `dotnet new gitignore` ile .gitignore dosyasını ekledim.
+- README.md ve NOTLAR.md dosyalarını oluşturdum.
+- Projeyi private olarak GitHub'a yükledim.
+
+**Ne öğrendim:**
+- `--use-program-main` ile Program sınıfı ve static Main metodu açıkça görünüyor. Main static çünkü program başlarken henüz hiçbir nesne yok.
+- .gitignore, bin ve obj klasörlerini bilgisayarımdan silmez; sadece Git'in onları takip etmemesini sağlar.
+- .gitignore ilk commit'ten önce eklenmeli. Sonradan eklenirse daha önce gönderilen dosyalar GitHub'da kalır.
+
+**Nerede takıldım:**
+- README.md'yi yanlışlıkla klasör olarak oluşturdum. Yanındaki ok işaretinden klasör olduğunu anladım, silip "New File" ile tekrar oluşturdum.
