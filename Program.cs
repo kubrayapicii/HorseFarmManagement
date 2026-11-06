@@ -20,8 +20,17 @@ class Program
 
         BoardingHorse boardingHorse = new BoardingHorse()
         {
+            Id = 2,
+            Name = "Fırtına",
+            Age = 5,
+            WeightKg = 560.00,
+            BreedType = HorseBreedType.Horse,
+            Level = ExperienceLevel.Intermediate,
             OwnerName = "Kübra Yapıcı",
             MonthlyFee = 35000m
         };
+
+        Console.WriteLine(schoolHorse.GetInfo());
+        Console.WriteLine(boardingHorse.GetInfo());
     }
 }
