@@ -4,7 +4,7 @@ Bu dosyada projeyi geliştirirken her gün ne yaptığımı, ne öğrendiğimi v
 
 ---
 
-## Gün 1 - 05.11.2026
+## Gün 0 - 05.11.2026
 
 **Ne yaptım:**
 - Projeyi `dotnet new console --use-program-main` komutuyla oluşturdum.
@@ -23,3 +23,18 @@ Bu dosyada projeyi geliştirirken her gün ne yaptığımı, ne öğrendiğimi v
 **Plan:**
 - Projeyi iki haftaya böldüm: 1. hafta temel sürüm, 2. hafta genişletme.
 - Ara hedef: 15.11.2026, final hedefi: 22.11.2026.
+
+## 💡💡 Gelecek Fikirler 
+- At cinsiyeti (Gender enum: kısrak / aygır / iğdiş)
+- Hamile kısrak takibi (veteriner modülüyle bağlantılı)
+
+## Gün 1 - 06.11.2026
+
+**Ne yaptım:**
+- Enums klasörünü oluşturdum.
+- ExperienceLevel (Beginner, Intermediate, Advanced) ve HorseBreedType (Horse, Pony) enumlarını yazdım.
+
+**Ne öğrendim:**
+- Enum, sabit seçeneklerden oluşan bir listedir. Sadece tanımlanan değerler kullanılabilir.
+- String yerine enum kullanınca yazım hataları program çalışmadan, derleme anında yakalanır.
+- Enum değerleri arka planda sayıdır (0, 1, 2...). Bu yüzden karşılaştırılabilirler ve sıraları önemlidir.
