@@ -29,8 +29,18 @@ class Program
             OwnerName = "Kübra Yapıcı",
             MonthlyFee = 35000m
         };
+        Rider rider = new Rider()
+        {
+            Id = 1,
+            FullName = "Melike Orak",
+            Age = 35,
+            PhoneNumber = "05348923408",
+            WeightKg = 70,
+            Level = ExperienceLevel.Advanced
+        };
 
         Console.WriteLine(schoolHorse.GetInfo());
         Console.WriteLine(boardingHorse.GetInfo());
+        Console.WriteLine(rider.GetInfo());
     }
 }

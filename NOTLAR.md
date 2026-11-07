@@ -56,3 +56,25 @@ override: üst sınıftaki metodun yerine benimki çalışsın. base: üst sın�
 - Object initializer yerine parantez içinde sıralı değer verdim. Constructor olmadığı için hata aldım, süslü parantez ve "Özellik = değer" yapısına geçtim.
 - Önceki denemeden kalan bir kapanış parantezi hataya sebep oldu, kırmızı çizgiyi takip ederek buldum.
 - Süslü parantezin içine neyin yazılacağını karıştırdım. Değerin nesnenin içinden geldiğini, GetInfo'ya elle yazılmadığını anladım.
+
+
+
+## Gün 2 - 07.11.2026
+
+**Ne yaptım:**
+- Person (abstract) sınıfını yazdım: FullName, Age, PhoneNumber ve virtual GetInfo.
+- Person'dan türeyen Rider sınıfını yazdım: WeightKg, Level ve override GetInfo.
+- Program.cs'de bir binici oluşturup bilgilerini ekrana yazdırdım.
+- Bu adımın büyük kısmını ipucu almadan, Gün 1'deki Horse yapısını örnek alarak kendim yazdım.
+
+**Ne öğrendim:**
+- Aynı miras yapısı farklı yerlerde tekrar kullanılabilir: BaseEntity → Person → Rider, tıpkı BaseEntity → Horse → SchoolHorse gibi.
+- ExperienceLevel enum'unu hem atta hem binicide kullandım. Uygunluk kontrolünde bu iki değer karşılaştırılacak.
+- Telefon numarası string tutulur: üzerinde hesap yapılmaz, 0 ile başlar ve +90 gibi karakterler içerebilir. Kural: hesap yapılmayacaksa string.
+- Üst sınıf alt sınıfların kim olduğunu bilmemeli. Person'da "Binici:" yerine genel bir etiket ("Ad Soyad:") kullanılmalı, yoksa ileride eklenecek bir çalışan da "Binici" görünür.
+- "0 references" uyarısı, bir property'nin hiçbir yerde kullanılmadığını gösterir. Kullandığımı düşündüğüm bir yerde bunu görürsem bir hata var demektir.
+- return'den sonra yazılan kod hiçbir zaman çalışmaz.
+- Her sınıfın Id sırası ayrıdır: 1 numaralı at ile 1 numaralı binici farklı kayıtlardır.
+
+**Nerede takıldım:**
+- Rider'ın GetInfo'sunda {Level} yerine {ExperienceLevel.Beginner} yazmıştım. Program hata vermedi ama bütün biniciler Beginner görünecekti. Level'in "0 references" göstermesinden fark ettim, düzelttim ve seviyeyi Advanced yapıp test ettim.

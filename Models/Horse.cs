@@ -13,6 +13,6 @@ public abstract class Horse : BaseEntity
 
     public virtual string GetInfo()
     {
-        return $" {Id} - İsim: {Name} - Yaş: {Age} - Kilo: {WeightKg} - Cins: {BreedType} - Seviye: {Level}";
+        return $"{Id} - İsim: {Name} - Yaş: {Age} - Kilo: {WeightKg} - Cins: {BreedType} - Seviye: {Level}";
     }
 }
