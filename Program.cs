@@ -10,11 +10,11 @@ class Program
         SchoolHorse schoolHorse = new SchoolHorse()
         {
             Id = 1,
-            Name = "Queen", 
-            Age =8, 
-            WeightKg= 550.00, 
+            Name = "Queen",
+            Age = 8,
+            WeightKg = 550.00,
             BreedType = HorseBreedType.Horse,
-            Level= ExperienceLevel.Beginner ,
+            Level = ExperienceLevel.Beginner,
             MaxDailyLessons = 6
         };
 
@@ -38,9 +38,21 @@ class Program
             WeightKg = 70,
             Level = ExperienceLevel.Advanced
         };
+        Stall stall1 = new Stall()
+        {
+            Id = 001,
+            StallNumber = "A-3",
+            CurrentHorse = schoolHorse
+        };
+        Stall stall2 = new Stall()
+        {
+            StallNumber = "B-1"
+        };
 
         Console.WriteLine(schoolHorse.GetInfo());
         Console.WriteLine(boardingHorse.GetInfo());
         Console.WriteLine(rider.GetInfo());
+        Console.WriteLine(stall1.GetInfo());
+        Console.WriteLine(stall2.GetInfo());
     }
 }

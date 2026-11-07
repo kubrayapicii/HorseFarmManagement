@@ -66,6 +66,9 @@ override: üst sınıftaki metodun yerine benimki çalışsın. base: üst sın�
 - Person'dan türeyen Rider sınıfını yazdım: WeightKg, Level ve override GetInfo.
 - Program.cs'de bir binici oluşturup bilgilerini ekrana yazdırdım.
 - Bu adımın büyük kısmını ipucu almadan, Gün 1'deki Horse yapısını örnek alarak kendim yazdım.
+- Stall (boks) sınıfını yazdım: StallNumber, CurrentHorse (Horse?) ve hesaplanan IsOccupied property'si.
+- Program.cs'de bir dolu bir boş boks oluşturup GetInfo ile test ettim.
+
 
 **Ne öğrendim:**
 - Aynı miras yapısı farklı yerlerde tekrar kullanılabilir: BaseEntity → Person → Rider, tıpkı BaseEntity → Horse → SchoolHorse gibi.
@@ -75,6 +78,18 @@ override: üst sınıftaki metodun yerine benimki çalışsın. base: üst sın�
 - "0 references" uyarısı, bir property'nin hiçbir yerde kullanılmadığını gösterir. Kullandığımı düşündüğüm bir yerde bunu görürsem bir hata var demektir.
 - return'den sonra yazılan kod hiçbir zaman çalışmaz.
 - Her sınıfın Id sırası ayrıdır: 1 numaralı at ile 1 numaralı binici farklı kayıtlardır.
+- Bir sınıf başka bir sınıfı property olarak tutabilir (has-a = "sahip olma" ilişkisi). Miras ise is-a ("bir ...dır") ilişkisidir.
+- Horse? (soru işareti): Bu değer null olabilir ve bu bilerek yapılmış bir tercihtir. Boks boş olabilir.
+- get'in içine süslü parantez açıp return yazılabilir. Böylece property değer saklamaz, her okunduğunda hesaplar (IsOccupied).
+- Set'i olmayan bir property'ye dışarıdan değer verilemez.
+- return sadece if'ten değil, bütün metottan çıkar. if ve else'in ikisinde de return varsa sonrasına return yazmaya gerek yoktur.
+- Süslü parantez içine bool koyulursa True/False yazılır, bir nesne koyulursa sınıfın adı yazılır. Nesnenin içindeki bir değere nokta ile ulaşılır.
+- C# IsOccupied'ın içine bakmadığı için null uyarısı verdi. Doğrudan null kontrolü yapınca uyarı kayboldu.
+- Ata boks atarken yeni at oluşturulmaz, var olan nesne verilir. Boks atın kopyasını değil, kendisini tutar.
+- Horse bekleyen yere SchoolHorse ya da BoardingHorse da verilebilir (miras).
+
 
 **Nerede takıldım:**
 - Rider'ın GetInfo'sunda {Level} yerine {ExperienceLevel.Beginner} yazmıştım. Program hata vermedi ama bütün biniciler Beginner görünecekti. Level'in "0 references" göstermesinden fark ettim, düzelttim ve seviyeyi Advanced yapıp test ettim.
+- return'ün sadece if bloğundan çıktığını sanıp metodun sonuna gereksiz bir return yazdım, ulaşılamayan kod uyarısı aldım.
+- Süslü parantezin içine {IsOccupied} ve {CurrentHorse} yazdım. True ve sınıf adı yazacağını fark edip "Dolu" kelimesini düz metin yaptım, ata .Name ile ulaştım.
