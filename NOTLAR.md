@@ -27,6 +27,7 @@ Bu dosyada projeyi geliştirirken her gün ne yaptığımı, ne öğrendiğimi v
 ## 💡💡 Gelecek Fikirler 
 - At cinsiyeti (Gender enum: kısrak / aygır / iğdiş)
 - Hamile kısrak takibi (veteriner modülüyle bağlantılı)
+- ReadInt'e min/max sınırı eklenecek (negatif yaş ya da menüde olmayan seçenek girilmesin).
 
 ## Gün 1 - 06.11.2026
 
@@ -68,6 +69,10 @@ override: üst sınıftaki metodun yerine benimki çalışsın. base: üst sın�
 - Bu adımın büyük kısmını ipucu almadan, Gün 1'deki Horse yapısını örnek alarak kendim yazdım.
 - Stall (boks) sınıfını yazdım: StallNumber, CurrentHorse (Horse?) ve hesaplanan IsOccupied property'si.
 - Program.cs'de bir dolu bir boş boks oluşturup GetInfo ile test ettim.
+- Helpers klasörünü oluşturdum.
+- InputHelper (static) yazdım: ReadInt ve ReadString metotları. Kullanıcı doğru değer girene kadar tekrar soruyor.
+- ConsoleHelper (static) yazdım: WriteTitle (camgöbeği başlık), WriteError (kırmızı), WriteSuccess (yeşil).
+- Program.cs'de InputHelper'ı test ettim: "abc", "8,5", boş giriş ve sadece boşluk denedim, hepsi doğru şekilde reddedildi.
 
 
 **Ne öğrendim:**
@@ -87,9 +92,26 @@ override: üst sınıftaki metodun yerine benimki çalışsın. base: üst sın�
 - C# IsOccupied'ın içine bakmadığı için null uyarısı verdi. Doğrudan null kontrolü yapınca uyarı kayboldu.
 - Ata boks atarken yeni at oluşturulmaz, var olan nesne verilir. Boks atın kopyasını değil, kendisini tutar.
 - Horse bekleyen yere SchoolHorse ya da BoardingHorse da verilebilir (miras).
-
+- static: Kopyası (new) üretilmeyen, doğrudan sınıf adıyla kullanılan yapı. Console.WriteLine de static. Static sınıfın bütün metotları da static olmalı.
+- Property bir değer saklar ({ get; set; }), metot bir iş yapar (parantez + gövde). Çalışan kodlar (while, if, return) her zaman bir metodun içine yazılır.
+- Parametre (prompt): Metot hangi soruyu soracağını bilmez, soruyu çağıran yer verir. Tek metotla proje boyunca farklı sorular sorulabilir.
+- Değişkenin adı ile değeri farklıdır: Tırnak içinde yazılırsa düz metin, tırnaksız yazılırsa değişkenin içindeki değer kullanılır.
+- while(true): Kendi kendine durmayan döngü. Çıkışı içerideki return sağlar, return bütün metottan çıkar.
+- int.TryParse iki cevap verir: Başarılı mı (true/false, return ile) ve sayının kendisi (out ile).
+- ! (değil) tek bir bool'u tersine çevirir ve en başa yazılır. != ise iki değeri karşılaştırır.
+- string.IsNullOrWhiteSpace: Boş, null ya da sadece boşluk mu kontrol eder. C# bu metodu tanıdığı için sonrasında null uyarısı vermez.
+- Console.Write alt satıra geçmez, Console.WriteLine geçer.
+- void: Hiçbir şey döndürmeyen metodun dönüş tipi.
+- Renkler: Console.ForegroundColor ile yazı rengi değiştirilir. Renkler hazır bir enum olan ConsoleColor'dan gelir (Red, Green, Cyan = camgöbeği). İşten sonra Console.ResetColor() ile renk sıfırlanmalı.
+- .ToUpper() metni büyük harfe çevirir.
+- Static metot çağırıp sonucunu kaydetmek: tip + değişken adı = SınıfAdı.MetotAdı("soru");
+- Genel amaçlı araçlar nerede kullanılacağını bilmemeli: "Geçersiz seçim" yerine "Geçersiz giriş" gibi genel mesajlar.
+- Tek metot = tek iş.
 
 **Nerede takıldım:**
 - Rider'ın GetInfo'sunda {Level} yerine {ExperienceLevel.Beginner} yazmıştım. Program hata vermedi ama bütün biniciler Beginner görünecekti. Level'in "0 references" göstermesinden fark ettim, düzelttim ve seviyeyi Advanced yapıp test ettim.
 - return'ün sadece if bloğundan çıktığını sanıp metodun sonuna gereksiz bir return yazdım, ulaşılamayan kod uyarısı aldım.
 - Süslü parantezin içine {IsOccupied} ve {CurrentHorse} yazdım. True ve sınıf adı yazacağını fark edip "Dolu" kelimesini düz metin yaptım, ata .Name ile ulaştım.
+- Metot yerine property yazdım ({ get; set; }). Farkı öğrenip metoda çevirdim.
+- prompt'u "promt" yazdım. TryParse'ın sonucunu prompt'a atamaya çalıştım; sonucu doğrudan if'in koşulunda kullanmayı öğrendim.
+- != ile !'yi karıştırdım.
