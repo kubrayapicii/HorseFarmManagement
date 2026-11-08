@@ -1,5 +1,6 @@
 ﻿using HorseFarmManagement.Models;
 using HorseFarmManagement.Enums;
+using HorseFarmManagement.Helpers;
 namespace HorseFarmManagement;
 
 
@@ -54,5 +55,10 @@ class Program
         Console.WriteLine(rider.GetInfo());
         Console.WriteLine(stall1.GetInfo());
         Console.WriteLine(stall2.GetInfo());
+
+        int horseAge = InputHelper.ReadInt("Atın yaşı: ");
+        Console.WriteLine(horseAge);
+        string horseName = InputHelper.ReadString("Atın adı: ");
+        Console.WriteLine(horseName);
     }
 }
