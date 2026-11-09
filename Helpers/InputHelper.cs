@@ -11,7 +11,7 @@ public static class InputHelper
             {
                 return number;
             }
-            Console.WriteLine("Geçersiz giriş. Lütfen bir tam sayı girin.");
+            ConsoleHelper.WriteError("Geçersiz giriş. Lütfen bir tam sayı girin.");
         }
     }
     public static string ReadString(string prompt)
@@ -24,7 +24,7 @@ public static class InputHelper
             {
                 return input;
             }
-            Console.WriteLine("Bu alan boş bırakılamaz.");
+            ConsoleHelper.WriteError("Bu alan boş bırakılamaz.");
         }
     }
 }

@@ -56,9 +56,11 @@ class Program
         Console.WriteLine(stall1.GetInfo());
         Console.WriteLine(stall2.GetInfo());
 
+        ConsoleHelper.WriteTitle("at ekleme");
         int horseAge = InputHelper.ReadInt("Atın yaşı: ");
         Console.WriteLine(horseAge);
         string horseName = InputHelper.ReadString("Atın adı: ");
         Console.WriteLine(horseName);
+        ConsoleHelper.WriteSuccess("At bilgileri alındı.");
     }
 }
