@@ -8,5 +8,6 @@ public interface IRepository<T> where T : BaseEntity
     List<T> GetAll();
     T? GetById(int id);
     bool Remove(int id);
+    
 
 }

@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 using HorseFarmManagement.Interfaces;
 using HorseFarmManagement.Models;
 
@@ -17,5 +18,28 @@ public class Repository<T> : IRepository<T> where T : BaseEntity
     public List<T> GetAll()
     {
         return _items;
+    }
+    public T? GetById(int id)
+    {
+        foreach (T item in _items)
+        {
+            if (item.Id == id)
+            {
+                return item;
+            }
+        }
+        return null;
+    }
+    public bool Remove(int id)
+    {
+        T? entity = GetById(id);
+
+        if (entity == null)
+        {
+            return false;
+        }
+        _items.Remove(entity);
+        return true;
+
     }
 }
