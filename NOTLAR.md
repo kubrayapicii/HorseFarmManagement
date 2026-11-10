@@ -115,3 +115,50 @@ override: üst sınıftaki metodun yerine benimki çalışsın. base: üst sın�
 - Metot yerine property yazdım ({ get; set; }). Farkı öğrenip metoda çevirdim.
 - prompt'u "promt" yazdım. TryParse'ın sonucunu prompt'a atamaya çalıştım; sonucu doğrudan if'in koşulunda kullanmayı öğrendim.
 - != ile !'yi karıştırdım.
+
+## Gün 3 - 09.11.2026
+
+**Ne yaptım:**
+- InputHelper'daki hata mesajlarını ConsoleHelper.WriteError ile kırmızı yaptım. Program.cs'de üç rengi test ettim. Böylece Gün 2 tamamlandı.
+- Interfaces klasörünü oluşturup ilk interface'imi yazdım: IRepository<T> (Add, GetAll, GetById, Remove).
+- Repositories klasörünü oluşturup Repository<T> sınıfını yazdım ve IRepository<T>'yi uyguladım.
+
+**Ne öğrendim:**
+- Interface bir sözleşmedir: Metotların sadece adını, parametrelerini ve dönüş tipini söyler, içini yazmaz. Sözleşmeyi imzalayan sınıf bu metotları yazmak zorundadır. Eksik metot varsa proje derlenmez.
+- Interface isimleri I harfiyle başlar. Interface'teki metotlar gövdesizdir ve noktalı virgülle biter, public yazmaya gerek yoktur.
+- Generic (<T>): T bir yer tutucudur, tip kullanılırken belirlenir. Tek bir Repository sınıfı atlar, biniciler ve bokslar için kullanılabilir.
+- where T : BaseEntity kısıtı sayesinde T ne olursa olsun bir Id'si olduğu garanti edilir. Bu yüzden entity.Id ve item.Id yazabiliyorum.
+- Field (alan): Sınıfın içinde saklı, get/set'i olmayan değişken. private olursa dışarıdan erişilemez; kayıtlar ancak metotlar üzerinden değiştirilebilir. Private field isimleri alt çizgiyle başlar (_items, _nextId).
+- Liste kullanılmadan önce new ile oluşturulmalı, yoksa null olur.
+- Add, kayda Id'yi otomatik veriyor ve sayacı artırıyor (_nextId++).
+- foreach (Tip isim in liste): Listedeki her eleman için döner. Bulunca return etmek döngüyü ve metodu bitirir; döngü biterse bulunamamış demektir.
+- Eşitlik kontrolü == ile yapılır, tek = değer atar.
+- Bir metot, aynı sınıftaki başka bir metodu çağırabilir: Remove, kaydı bulmak için GetById'yi kullanıyor (DRY).
+- Bir değişkenin değeri kodda tanımlandığı satırdan sonra kullanılabilir.
+- Türkçe klavyede büyük I yazarken dikkat: Lİst (noktalı İ) ile List farklı kelimelerdir.
+
+**Nerede takıldım:**
+- Parametre yazarken tip ile isim arasına virgül koydum (T, entity). Virgül farklı parametreleri ayırır, tip ile isim arasında boşluk olur.
+- GetAll'a hem void hem List<T> yazdım. Bir metodun tek bir dönüş tipi olur.
+
+---
+
+## Gün 3 (devam) - 10.11.2026
+
+**Ne yaptım:**
+- Program.cs'de at ve binici için iki ayrı depo oluşturdum: Repository<Horse> ve Repository<Rider>.
+- Elle verdiğim Id'leri silip atları ve biniciyi depolara ekledim; Id'ler otomatik verildi.
+- GetAll + foreach ile listeledim, GetById ile Queen'i buldum, Remove ile Fırtına'yı silip listeyi tekrar yazdırdım. Dört metodun da çalıştığını gördüm.
+
+**Ne öğrendim:**
+- Aynı generic sınıftan farklı tiplerde depolar oluşturulabilir. Her deponun kendi listesi ve kendi Id sayacı vardır.
+- Repository<Horse>'a SchoolHorse ve BoardingHorse eklenebilir (miras), ama Rider eklenemez. Generic tip güvenliği sağlar.
+- Private listeye (_items) Program.cs'den erişilemez; liste GetAll ile istenir.
+- is not null, != null ile aynı işi yapar.
+- Bool döndüren bir metot doğrudan if'in koşuluna yazılabilir: if (horseRepository.Remove(2)).
+- Bir satırın if/else'in içine mi dışına mı yazılacağına karar verirken: "Bu satır sadece bu durumda mı, yoksa her durumda mı çalışmalı?"
+- Silinen bir kaydın Id'si tekrar kullanılmaz, sayaç geri gitmez.
+
+**Nerede takıldım:**
+- Depoya eklenen nesnelerin, nesneler oluşturulduktan sonra eklenmesi gerektiğini öğrendim.
+- Silme sonrası listeyi yazdıran foreach'i else'in içine koydum; liste sadece silme başarısız olursa yazılacaktı. Dışarı taşıdım.

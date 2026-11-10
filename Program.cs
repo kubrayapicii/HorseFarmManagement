@@ -58,26 +58,49 @@ class Program
         };
 
         ConsoleHelper.WriteTitle("At Listesi");
-        foreach(Horse h in horseRepository.GetAll())
+        foreach (Horse h in horseRepository.GetAll())
         {
             Console.WriteLine(h.GetInfo());
         }
 
         ConsoleHelper.WriteTitle("Binici Listesi");
-        foreach(Rider r in riderRepository.GetAll())
+        foreach (Rider r in riderRepository.GetAll())
         {
             Console.WriteLine(r.GetInfo());
+        }
+        Horse? foundHorse = horseRepository.GetById(1);
+        if (foundHorse is not null)
+        {
+            ConsoleHelper.WriteSuccess($"Bulundu: {foundHorse.Name}");
+        }
+        else
+        {
+            ConsoleHelper.WriteError("At bulunamadı.");
+        }
+        if (horseRepository.Remove(2))
+        {
+            ConsoleHelper.WriteSuccess("At silindi.");
+        }
+        else
+        {
+            ConsoleHelper.WriteError("Silinecek at bulunamadı.");
+        }
+        ConsoleHelper.WriteTitle("Silme Sonrası At Listesi");
+
+        foreach (Horse h in horseRepository.GetAll())
+        {
+            Console.WriteLine(h.GetInfo());
         }
 
 
         Console.WriteLine(stall1.GetInfo());
         Console.WriteLine(stall2.GetInfo());
 
-        ConsoleHelper.WriteTitle("at ekleme");
-        int horseAge = InputHelper.ReadInt("Atın yaşı: ");
-        Console.WriteLine(horseAge);
-        string horseName = InputHelper.ReadString("Atın adı: ");
-        Console.WriteLine(horseName);
-        ConsoleHelper.WriteSuccess("At bilgileri alındı.");
+        // ConsoleHelper.WriteTitle("at ekleme");
+        // int horseAge = InputHelper.ReadInt("Atın yaşı: ");
+        // Console.WriteLine(horseAge);
+        // string horseName = InputHelper.ReadString("Atın adı: ");
+        // Console.WriteLine(horseName);
+        // ConsoleHelper.WriteSuccess("At bilgileri alındı.");
     }
 }
