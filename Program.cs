@@ -1,6 +1,8 @@
 ﻿using HorseFarmManagement.Models;
 using HorseFarmManagement.Enums;
 using HorseFarmManagement.Helpers;
+using HorseFarmManagement.Repositories;
+
 namespace HorseFarmManagement;
 
 
@@ -8,9 +10,11 @@ class Program
 {
     static void Main(string[] args)
     {
+        Repository<Horse> horseRepository = new Repository<Horse>();
+        Repository<Rider> riderRepository = new Repository<Rider>();
+
         SchoolHorse schoolHorse = new SchoolHorse()
         {
-            Id = 1,
             Name = "Queen",
             Age = 8,
             WeightKg = 550.00,
@@ -21,7 +25,6 @@ class Program
 
         BoardingHorse boardingHorse = new BoardingHorse()
         {
-            Id = 2,
             Name = "Fırtına",
             Age = 5,
             WeightKg = 560.00,
@@ -32,13 +35,17 @@ class Program
         };
         Rider rider = new Rider()
         {
-            Id = 1,
             FullName = "Melike Orak",
             Age = 35,
             PhoneNumber = "05348923408",
             WeightKg = 70,
             Level = ExperienceLevel.Advanced
         };
+
+        horseRepository.Add(schoolHorse);
+        horseRepository.Add(boardingHorse);
+        riderRepository.Add(rider);
+
         Stall stall1 = new Stall()
         {
             Id = 001,
@@ -50,9 +57,19 @@ class Program
             StallNumber = "B-1"
         };
 
-        Console.WriteLine(schoolHorse.GetInfo());
-        Console.WriteLine(boardingHorse.GetInfo());
-        Console.WriteLine(rider.GetInfo());
+        ConsoleHelper.WriteTitle("At Listesi");
+        foreach(Horse h in horseRepository.GetAll())
+        {
+            Console.WriteLine(h.GetInfo());
+        }
+
+        ConsoleHelper.WriteTitle("Binici Listesi");
+        foreach(Rider r in riderRepository.GetAll())
+        {
+            Console.WriteLine(r.GetInfo());
+        }
+
+
         Console.WriteLine(stall1.GetInfo());
         Console.WriteLine(stall2.GetInfo());
 
