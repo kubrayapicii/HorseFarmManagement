@@ -46,61 +46,79 @@ class Program
         horseRepository.Add(boardingHorse);
         riderRepository.Add(rider);
 
-        Stall stall1 = new Stall()
+        while(true)
         {
-            Id = 001,
-            StallNumber = "A-3",
-            CurrentHorse = schoolHorse
-        };
-        Stall stall2 = new Stall()
-        {
-            StallNumber = "B-1"
-        };
+            ConsoleHelper.WriteTitle("KARABEY AT ÇİFTLİĞİ");
+            Console.WriteLine("1 - At işlemleri ");
+            Console.WriteLine("2 - Binici İşlemleri ");
+            Console.WriteLine("0 - Çıkış ");
+            int choice = InputHelper.ReadInt("Seçiminiz: ");
 
-        ConsoleHelper.WriteTitle("At Listesi");
-        foreach (Horse h in horseRepository.GetAll())
-        {
-            Console.WriteLine(h.GetInfo());
-        }
+            switch(choice)
+            {
+                case 1: 
+                    ShowHorseMenu(horseRepository);
+                break;
 
-        ConsoleHelper.WriteTitle("Binici Listesi");
-        foreach (Rider r in riderRepository.GetAll())
-        {
-            Console.WriteLine(r.GetInfo());
-        }
-        Horse? foundHorse = horseRepository.GetById(1);
-        if (foundHorse is not null)
-        {
-            ConsoleHelper.WriteSuccess($"Bulundu: {foundHorse.Name}");
-        }
-        else
-        {
-            ConsoleHelper.WriteError("At bulunamadı.");
-        }
-        if (horseRepository.Remove(2))
-        {
-            ConsoleHelper.WriteSuccess("At silindi.");
-        }
-        else
-        {
-            ConsoleHelper.WriteError("Silinecek at bulunamadı.");
-        }
-        ConsoleHelper.WriteTitle("Silme Sonrası At Listesi");
+                case 2:
+                    ConsoleHelper.WriteSuccess("Binici işlemleri yakında!");
+                    break;
+                case 0:
+                    ConsoleHelper.WriteSuccess("Görüşmek üzere!");
+                    return;
+            
+                default:
+                ConsoleHelper.WriteError("Geçersiz seçim!");
+                break;
 
-        foreach (Horse h in horseRepository.GetAll())
-        {
-            Console.WriteLine(h.GetInfo());
+            }
+            Console.WriteLine();
         }
-
-
-        Console.WriteLine(stall1.GetInfo());
-        Console.WriteLine(stall2.GetInfo());
-
-        // ConsoleHelper.WriteTitle("at ekleme");
-        // int horseAge = InputHelper.ReadInt("Atın yaşı: ");
-        // Console.WriteLine(horseAge);
-        // string horseName = InputHelper.ReadString("Atın adı: ");
-        // Console.WriteLine(horseName);
-        // ConsoleHelper.WriteSuccess("At bilgileri alındı.");
     }
-}
+    static void ShowHorseMenu(Repository<Horse> horseRepository)
+    {
+        while(true)
+        {
+            ConsoleHelper.WriteTitle("At işlemleri ");
+            Console.WriteLine("Seçenekler: ");
+            Console.WriteLine("1 - Atları Listele ");
+            Console.WriteLine("2 - At ekle ");
+            Console.WriteLine("3 - At ara ");
+            Console.WriteLine("4 - At sil ");
+            Console.WriteLine("0 - Ana menüye dön ");
+            int choice = InputHelper.ReadInt("Seçiminiz: ");
+
+            switch(choice)
+            {
+                case 1:
+                    ConsoleHelper.WriteSuccess("Listeleme yakında!");
+                    List<Horse> horses = horseRepository.GetAll();
+                break;
+                
+                case 2:
+                    ConsoleHelper.WriteSuccess("Ekleme yakında!");
+                break;
+
+                case 3:
+                    ConsoleHelper.WriteSuccess("Arama yakında!");
+                break;
+
+                case 4:
+                    ConsoleHelper.WriteSuccess("Silme yakında!");
+                break;
+
+                case 0:
+                    return;
+
+                default:
+                    ConsoleHelper.WriteError("Geçersiz seçim!");
+                break;
+            }
+
+        }
+
+    } 
+
+}  
+
+       
