@@ -96,7 +96,7 @@ class Program
                 break;
                 
                 case 2:
-                    ConsoleHelper.WriteSuccess("Ekleme yakında!");
+                    int horseType = InputHelper.ReadInt("1 - Okul Atı, 2 - Pansiyon Atı", 1,2);
                 break;
 
                 case 3:
