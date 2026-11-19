@@ -46,7 +46,7 @@ class Program
         horseRepository.Add(boardingHorse);
         riderRepository.Add(rider);
 
-        while(true)
+        while (true)
         {
             ConsoleHelper.WriteTitle("KARABEY AT ÇİFTLİĞİ");
             Console.WriteLine("1 - At işlemleri ");
@@ -54,11 +54,11 @@ class Program
             Console.WriteLine("0 - Çıkış ");
             int choice = InputHelper.ReadInt("Seçiminiz: ");
 
-            switch(choice)
+            switch (choice)
             {
-                case 1: 
+                case 1:
                     ShowHorseMenu(horseRepository);
-                break;
+                    break;
 
                 case 2:
                     ConsoleHelper.WriteSuccess("Binici işlemleri yakında!");
@@ -66,10 +66,10 @@ class Program
                 case 0:
                     ConsoleHelper.WriteSuccess("Görüşmek üzere!");
                     return;
-            
+
                 default:
-                ConsoleHelper.WriteError("Geçersiz seçim!");
-                break;
+                    ConsoleHelper.WriteError("Geçersiz seçim!");
+                    break;
 
             }
             Console.WriteLine();
@@ -77,7 +77,7 @@ class Program
     }
     static void ShowHorseMenu(Repository<Horse> horseRepository)
     {
-        while(true)
+        while (true)
         {
             ConsoleHelper.WriteTitle("At işlemleri ");
             Console.WriteLine("Seçenekler: ");
@@ -88,37 +88,88 @@ class Program
             Console.WriteLine("0 - Ana menüye dön ");
             int choice = InputHelper.ReadInt("Seçiminiz: ");
 
-            switch(choice)
+            switch (choice)
             {
                 case 1:
-                    ConsoleHelper.WriteSuccess("Listeleme yakında!");
                     List<Horse> horses = horseRepository.GetAll();
-                break;
-                
+                    if (horses.Count == 0)
+                    {
+                        ConsoleHelper.WriteError("Kayıtlı at bulunamadı.");
+                    }
+                    else
+                    {
+                        foreach (Horse horse in horses)
+                        {
+                            Console.WriteLine(horse.GetInfo());
+                        }
+                    }
+                    break;
+
                 case 2:
-                    int horseType = InputHelper.ReadInt("1 - Okul Atı, 2 - Pansiyon Atı", 1,2);
-                break;
+                    int horseType = InputHelper.ReadInt("1 - Okul Atı , 2 - Pansiyon Atı : ", 1, 2);
+                    string name = InputHelper.ReadString("Atın Adı: ");
+                    int age = InputHelper.ReadInt("Atın Yaşı: ", 0, 40);
+                    double weight = InputHelper.ReadDouble("Atın kilosu: ");
+                    int breedChoice = InputHelper.ReadInt("1 - At, 2 - Pony: ", 1, 2);
+                    int levelChoice = InputHelper.ReadInt("1 - Beginner, 2 - Intermediate, 3 Advanced: ", 1, 3);
+                    HorseBreedType breed = (HorseBreedType)(breedChoice - 1);
+                    ExperienceLevel level = (ExperienceLevel)(levelChoice - 1);
+
+                    if (horseType == 1)
+                    {
+                        int maxLessons = InputHelper.ReadInt("Günlük maksimum ders sayısı : ", 1, 10);
+                        SchoolHorse schoolHorse = new SchoolHorse
+                        {
+                            Name = name,
+                            Age = age,
+                            WeightKg = weight,
+                            BreedType = breed,
+                            Level = level,
+                            MaxDailyLessons = maxLessons
+                        };
+                        horseRepository.Add(schoolHorse);
+
+                    }
+                    else
+                    {
+                        string ownerName = InputHelper.ReadString("Sahibinin adı: ");
+                        decimal monthlyFee = InputHelper.ReadDecimal("Aylık ücret: ");
+                        BoardingHorse boardingHorse = new BoardingHorse
+                        {
+                            Name = name,
+                            Age = age,
+                            WeightKg = weight,
+                            BreedType = breed,
+                            Level = level,
+                            OwnerName = ownerName,
+                            MonthlyFee = monthlyFee
+
+                        };
+                        horseRepository.Add(boardingHorse);
+                    }
+                    ConsoleHelper.WriteSuccess("At başarıyla eklendi.");
+
+                    break;
 
                 case 3:
                     ConsoleHelper.WriteSuccess("Arama yakında!");
-                break;
+                    break;
 
                 case 4:
                     ConsoleHelper.WriteSuccess("Silme yakında!");
-                break;
+                    break;
 
                 case 0:
                     return;
 
                 default:
                     ConsoleHelper.WriteError("Geçersiz seçim!");
-                break;
+                    break;
             }
 
         }
 
-    } 
+    }
 
-}  
+}
 
-       
