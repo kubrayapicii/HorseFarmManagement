@@ -152,7 +152,18 @@ class Program
                     break;
 
                 case 3:
-                    ConsoleHelper.WriteSuccess("Arama yakında!");
+                    int id = InputHelper.ReadInt("Aranacak atın Id'si: ");
+                    Horse? foundHorse = horseRepository.GetById(id);
+                    if(foundHorse is not null)
+                    {
+                        Console.WriteLine(foundHorse.GetInfo());
+                    }
+                    else
+                    {
+                        ConsoleHelper.WriteError("Bu Id'ye sahip bir at bulunamadı.");
+                    }
+                    
+                    
                     break;
 
                 case 4:
