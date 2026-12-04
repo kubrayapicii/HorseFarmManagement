@@ -162,12 +162,19 @@ class Program
                     {
                         ConsoleHelper.WriteError("Bu Id'ye sahip bir at bulunamadı.");
                     }
-                    
-                    
                     break;
 
-                case 4:
-                    ConsoleHelper.WriteSuccess("Silme yakında!");
+                case 4: 
+                    int deleteId = InputHelper.ReadInt("Silinecek atın Id'si: ");
+                    if(horseRepository.Remove(deleteId))
+                    {
+                        ConsoleHelper.WriteSuccess("At silindi.");
+                    }
+                    else
+                    {
+                        ConsoleHelper.WriteError("Bu Id'ye sahip at bulunamadı.");
+                    }
+
                     break;
 
                 case 0:
