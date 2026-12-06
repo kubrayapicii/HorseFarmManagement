@@ -162,3 +162,76 @@ override: üst sınıftaki metodun yerine benimki çalışsın. base: üst sın�
 **Nerede takıldım:**
 - Depoya eklenen nesnelerin, nesneler oluşturulduktan sonra eklenmesi gerektiğini öğrendim.
 - Silme sonrası listeyi yazdıran foreach'i else'in içine koydum; liste sadece silme başarısız olursa yazılacaktı. Dışarı taşıdım.
+
+---
+
+## Gün 4 - 12-19.11.2026
+
+**Ne yaptım:**
+- Program.cs'deki test kodlarını temizledim; sadece depolar ve başlangıç verileri (Queen, Fırtına, Melike Orak) kaldı.
+- while(true) + switch ile ana menüyü yazdım: At İşlemleri, Binici İşlemleri, Çıkış.
+- At işlemleri alt menüsünü yazdım: Listele, Ekle (Ara ve Sil sonraya kaldı).
+- InputHelper'a ReadDouble, ReadDecimal ve sınırlı ReadInt (min, max) ekledim.
+- At eklerken okul atı / pansiyon atı seçimine göre farklı bilgiler sordum ve atı depoya ekledim.
+
+**Ne öğrendim:**
+- break sadece switch'ten çıkar, döngü devam eder. return ise içinde bulunduğu metottan çıkar: Main'de programı bitirir, alt menü metodunda ana menüye geri döndürür.
+- C#'ta her case break ya da return ile bitmek zorundadır.
+- Bir metoda nesne parametre olarak gönderilebilir: alt menüye depoyu gönderdim.
+- Overloading: Aynı isimde, farklı parametreli iki metot olabilir. ReadInt(prompt) ve ReadInt(prompt, min, max). Sınırlı olan, içeride sınırsız olanı çağırıyor (DRY).
+- Parametre ile değer farklıdır: Metodu tanımlarken min/max birer isimdir; çağırırken onların yerine gerçek sayıları (1, 2) yazarım.
+- Tırnağın içindeki virgül metnin parçasıdır, tırnağın dışındaki virgül parametreleri ayırır.
+- Soru metnine "1 ile 10 arası" yazmak bir şeyi kontrol etmez; sınırı parametreler koyar.
+- Cast: Sayıyı enum'a çevirmek için önüne parantez içinde enum adı yazılır. Kullanıcı 1'den, enum 0'dan başladığı için 1 çıkarılır: (ExperienceLevel)(levelChoice - 1).
+- Generic depoda T = Horse ise GetAll'un dönüş tipi List<Horse> olur.
+- Listenin eleman sayısı Count ile öğrenilir (parantezsiz, çünkü property).
+- dotnet watch: Kaydettiğim anda programı yeniden derleyip başlatır.
+- Değişken isimleri camelCase (ownerName), property isimleri PascalCase (OwnerName). C# büyük-küçük harfe duyarlıdır.
+
+**Nerede takıldım:**
+- default'ta return kullandım; geçersiz seçimde program kapanıyordu. break yaptım.
+- ReadInt'e soru yerine Console.ReadLine() verdim.
+- ReadInt'e min ve max kelimelerini yazdım, gerçek sayıları vermem gerekiyordu.
+- Sorunun cevabını ("Lorenzo") soru metnine yazdım; parantezin içi her zaman kullanıcıya sorulacak sorudur.
+- Aynı isimde iki değişken tanımladım (levelChoice); yeni değişkene level adını verdim.
+- ReadDecimal'ı kopyalarken dönüş tipini double bıraktım.
+
+---
+
+## Gün 5 - 20.11.2026 / 04.12.2026
+
+**Ne yaptım:**
+- At menüsüne Ara ve Sil seçeneklerini ekledim; at menüsü tamamlandı.
+- At menüsünü Program.cs'den Menus klasöründeki HorseMenu sınıfına taşıdım (refactoring).
+- HorseMenu'ye constructor ile depoyu verdim; Program.cs'de new HorseMenu(horseRepository) ile oluşturup horseMenu.Show() ile çağırdım.
+
+**Ne öğrendim:**
+- foreach bir liste üzerinde çalışır; GetById tek bir at döndürdüğü için foreach'e gerek yoktur.
+- Bir switch'in bütün case'leri aynı kapsamı paylaşır; case 3'teki id ile case 4'teki değişken aynı isimde olamaz (deleteId).
+- Refactoring: Kodun yeri değişir, davranışı değişmez.
+- Constructor: Nesne oluşturulurken çalışan, sınıfla aynı isimli, dönüş tipi olmayan özel metot. Dışarıdan gelen depoyu field'a kaydeder.
+- Parametre sadece constructor çalışırken vardır; field ise nesne yaşadığı sürece kalır.
+- readonly: Field'a sadece constructor'da değer verilebilir.
+- Field kullanan metotlar static olamaz, çünkü field'lar nesneye aittir.
+- Program.cs bir orkestra şefi gibidir: Nesneleri oluşturur, işi menülere ve depolara bırakır.
+
+**Nerede takıldım:**
+- Arama sonucunu foreach ile yazdırmaya çalıştım.
+- Kodu taşırken eski metodun başlığını da yapıştırdım; Show'un içinde ikinci bir metot oluştu.
+
+---
+
+## Gün 6 - 06.12.2026
+
+**Ne yaptım:**
+- RiderMenu sınıfını doğrudan Menus klasöründe yazdım: field, constructor, Show.
+- Binici menüsünü programa bağladım ve Listele, Ekle, Ara, Sil seçeneklerinin hepsini yazdım. Binici menüsü tamamlandı.
+
+**Ne öğrendim:**
+- HorseMenu.Show ile RiderMenu.Show aynı metot değil; isimleri aynı olan iki ayrı metottur. C# noktanın solundaki nesneye bakarak hangisinin çalışacağını bilir.
+- Generic'te tek sınıf farklı tiplerle kullanılır (Repository<T>); menülerde ise iki ayrı sınıf, iki ayrı Show vardır.
+- Bir metot değer döndürüyorsa (GetInfo) o değer ya bir değişkene alınmalı ya da kullanılmalı (Console.WriteLine), yoksa kaybolur.
+
+**Nerede takıldım:**
+- rider.GetInfo()'yu Console.WriteLine olmadan yazdım; metin hazırlandı ama ekrana yazılmadı.
+- RiderMenu'de constructor'ı unuttum; readonly field'a hiç değer verilmiyordu.
