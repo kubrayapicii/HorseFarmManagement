@@ -48,12 +48,14 @@ class Program
         riderRepository.Add(rider);
         HorseMenu horseMenu = new HorseMenu(horseRepository);
         RiderMenu riderMenu = new RiderMenu(riderRepository);
+        SuitabilityMenu suitabilityMenu = new SuitabilityMenu (horseRepository, riderRepository);
 
         while (true)
         {
             ConsoleHelper.WriteTitle("KARABEY AT ÇİFTLİĞİ");
             Console.WriteLine("1 - At işlemleri ");
             Console.WriteLine("2 - Binici İşlemleri ");
+            Console.WriteLine("3 - Uygunluk Kontrolü ");
             Console.WriteLine("0 - Çıkış ");
             int choice = InputHelper.ReadInt("Seçiminiz: ");
 
@@ -66,6 +68,11 @@ class Program
                 case 2:
                     riderMenu.Show();
                     break;
+
+                case 3: 
+                    suitabilityMenu.Show();
+                break;
+                
                 case 0:
                     ConsoleHelper.WriteSuccess("Görüşmek üzere!");
                     return;
