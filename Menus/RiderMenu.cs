@@ -60,10 +60,30 @@ public class RiderMenu
                     ConsoleHelper.WriteSuccess("Binici başarıyla eklendi.");
                     break;
 
-                    
+                case 3:
+                    int id = InputHelper.ReadInt("Aranacak binicinin Id'si: ");
+                    Rider? foundRider = _riderRepository.GetById(id);
+                    if (foundRider is not null)
+                    {
+                        Console.WriteLine(foundRider.GetInfo());
+                    }
+                    else
+                    {
+                        ConsoleHelper.WriteError("Bu Id'ye sahip bir binici bulunamadı.");
+                    }
+                    break;
 
-
-
+                case 4:
+                    int deleteId = InputHelper.ReadInt("Silinecek binicinin Id'si: ");
+                    if (_riderRepository.Remove(deleteId))
+                    {
+                        ConsoleHelper.WriteSuccess("Binici silindi.");
+                    }
+                    else
+                    {
+                        ConsoleHelper.WriteError("Bu Id'ye sahip bir binici bulunamadı.");
+                    }
+                    break;
 
                 case 0:
                     return;
