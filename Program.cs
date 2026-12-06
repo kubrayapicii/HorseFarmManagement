@@ -47,6 +47,7 @@ class Program
         horseRepository.Add(boardingHorse);
         riderRepository.Add(rider);
         HorseMenu horseMenu = new HorseMenu(horseRepository);
+        RiderMenu riderMenu = new RiderMenu(riderRepository);
 
         while (true)
         {
@@ -63,7 +64,7 @@ class Program
                     break;
 
                 case 2:
-                    ConsoleHelper.WriteSuccess("Binici işlemleri yakında!");
+                    riderMenu.Show();
                     break;
                 case 0:
                     ConsoleHelper.WriteSuccess("Görüşmek üzere!");

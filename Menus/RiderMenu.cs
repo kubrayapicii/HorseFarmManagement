@@ -1,3 +1,4 @@
+using HorseFarmManagement.Enums;
 using HorseFarmManagement.Helpers;
 using HorseFarmManagement.Models;
 using HorseFarmManagement.Repositories;
@@ -13,7 +14,7 @@ public class RiderMenu
     }
     public void Show()
     {
-        while(true)
+        while (true)
         {
             ConsoleHelper.WriteTitle("Binici İşlemleri");
             Console.WriteLine("1 - Binicileri Listele");
@@ -22,6 +23,57 @@ public class RiderMenu
             Console.WriteLine("4 - Binici Sil");
             Console.WriteLine("0 - Ana Menüye Dön");
             int choice = InputHelper.ReadInt("Seçiminiz: ");
+
+            switch (choice)
+            {
+                case 1:
+                    List<Rider> riders = _riderRepository.GetAll();
+                    if (riders.Count == 0)
+                    {
+                        ConsoleHelper.WriteError("Kayıtlı binici bulunamadı.");
+                    }
+                    else
+                    {
+                        foreach (Rider rider in riders)
+                        {
+                            Console.WriteLine(rider.GetInfo());
+                        }
+                    }
+                    break;
+
+                case 2:
+                    string fullName = InputHelper.ReadString("Ad Soyad: ");
+                    int age = InputHelper.ReadInt("Yaşı: ", 5, 90);
+                    double weight = InputHelper.ReadDouble("Kilosu: ");
+                    string phoneNumber = InputHelper.ReadString("Telefon: ");
+                    int levelChoice = InputHelper.ReadInt("1 - Beginner, 2 - Intermediate, 3 - Advanced: ", 1, 3);
+                    ExperienceLevel level = (ExperienceLevel)(levelChoice - 1);
+                    Rider newRider = new Rider
+                    {
+                        FullName = fullName,
+                        Age = age,
+                        PhoneNumber = phoneNumber,
+                        WeightKg = weight,
+                        Level = level
+                    };
+                    _riderRepository.Add(newRider);
+                    ConsoleHelper.WriteSuccess("Binici başarıyla eklendi.");
+                    break;
+
+                    
+
+
+
+
+                case 0:
+                    return;
+
+                default:
+                    ConsoleHelper.WriteError("Geçersiz seçim.");
+                    break;
+
+
+            }
         }
     }
 }
