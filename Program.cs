@@ -3,6 +3,7 @@ using HorseFarmManagement.Enums;
 using HorseFarmManagement.Helpers;
 using HorseFarmManagement.Repositories;
 using HorseFarmManagement.Menus;
+using HorseFarmManagement.Services;
 
 namespace HorseFarmManagement;
 
@@ -13,6 +14,7 @@ class Program
     {
         Repository<Horse> horseRepository = new Repository<Horse>();
         Repository<Rider> riderRepository = new Repository<Rider>();
+        MatchingService matchingService = new MatchingService();
 
         SchoolHorse schoolHorse = new SchoolHorse()
         {
@@ -46,9 +48,11 @@ class Program
         horseRepository.Add(schoolHorse);
         horseRepository.Add(boardingHorse);
         riderRepository.Add(rider);
+
         HorseMenu horseMenu = new HorseMenu(horseRepository);
         RiderMenu riderMenu = new RiderMenu(riderRepository);
-        SuitabilityMenu suitabilityMenu = new SuitabilityMenu (horseRepository, riderRepository);
+
+        SuitabilityMenu suitabilityMenu = new SuitabilityMenu(horseRepository, riderRepository, matchingService);
 
         while (true)
         {
@@ -69,10 +73,10 @@ class Program
                     riderMenu.Show();
                     break;
 
-                case 3: 
+                case 3:
                     suitabilityMenu.Show();
-                break;
-                
+                    break;
+
                 case 0:
                     ConsoleHelper.WriteSuccess("Görüşmek üzere!");
                     return;
@@ -85,7 +89,7 @@ class Program
             Console.WriteLine();
         }
     }
-    
+
 
 
 

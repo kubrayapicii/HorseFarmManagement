@@ -1,6 +1,7 @@
 using HorseFarmManagement.Helpers;
 using HorseFarmManagement.Models;
 using HorseFarmManagement.Repositories;
+using HorseFarmManagement.Services;
 
 namespace HorseFarmManagement.Menus;
 
@@ -8,10 +9,13 @@ public class SuitabilityMenu
 {
     private readonly Repository<Horse> _horseRepository;
     private readonly Repository<Rider> _riderRepository;
-    public SuitabilityMenu(Repository<Horse> horseRepository, Repository<Rider> riderRepository)
+    private readonly MatchingService _matchingService;
+
+    public SuitabilityMenu(Repository<Horse> horseRepository, Repository<Rider> riderRepository, MatchingService matchingService)
     {
         _horseRepository = horseRepository;
         _riderRepository = riderRepository;
+        _matchingService = matchingService;
     }
     public void Show()
     {
