@@ -27,21 +27,38 @@ Sistem atları, binicileri, ahır bölmelerini (boksları), yem hesabını, vete
 - Enum
 - Exception handling (hata yönetimi) ve özel exception sınıfları
 - List<T> koleksiyonları
+- Constructor ile bağımlılık verme (menülere deponun verilmesi)
+- readonly field'lar
+- Method overloading (ReadInt / ReadInt(min, max))
+- Katmanlı yapı: Menü (kullanıcıyla konuşur) → Servis (karar verir) → Depo (saklar)
 
 ## Yol Haritası
-1. Konsol uygulaması ✅ (geliştiriliyor)
-2. SQL Server + ORM ile veritabanı bağlantısı
-3. Web API
-4. Frontend arayüzü
+1. 🚧 Konsol uygulaması (geliştiriliyor)
+2. ⏳ SQL Server + Entity Framework Core ile veritabanı bağlantısı
+3. ⏳ ASP.NET Core Web API
+4. ⏳ Frontend arayüzü
 
 ## Durum
-🚧 Geliştirme aşamasında
+🚧 Geliştirme aşamasında. Proje her gün düzenli olarak geliştirilip commit'leniyor.
 
-- 🎯 İlk çalışan sürüm: 15.11.2026
-- 🏁 Hedef tamamlanma tarihi: 22.11.2026 
+- ✅ At yönetimi (ekleme, listeleme, arama, silme)
+- ✅ Binici yönetimi (ekleme, listeleme, arama, silme)
+- ✅ Binici-at uygunluk kontrolü (MatchingService)
+- 🔜 Sıradaki adım: kalan modüller
 
-- Projeyi iki haftaya böldüm: 1. hafta temel sürüm, 2. hafta genişletme.
-- Ara hedef: 15.11.2026, final hedefi: 22.11.2026
+## Nasıl Çalıştırılır
+**Gereksinim:** .NET 10 SDK
+
+1. Repoyu klonla: `git clone https://github.com/kubrayapicii/HorseFarmManagement.git`
+2. Proje klasörüne gir: `cd HorseFarmManagement`
+3. Çalıştır: `dotnet run`
+
+## Geliştirme Notları
+Projeyi geliştirirken her gün ne yaptığımı, ne öğrendiğimi ve nerede takıldığımı not alıyorum:
+📒 [Geliştirme notlarım](NOTLAR.md)
 
 ## Geliştirici
-Kübra Yapıcı - Acun Medya Akademi Backend Eğitimi
+**Kübra Yapıcı** — Backend Developer (C# / .NET), Acun Medya Akademi Backend Eğitimi
+
+- LinkedIn: [linkedin.com/in/kubrayapici-dev](https://www.linkedin.com/in/kubrayapici-dev/)
+- E-posta: hfzkubra1207@gmail.com
