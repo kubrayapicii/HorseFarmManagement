@@ -235,3 +235,26 @@ override: üst sınıftaki metodun yerine benimki çalışsın. base: üst sın�
 **Nerede takıldım:**
 - rider.GetInfo()'yu Console.WriteLine olmadan yazdım; metin hazırlandı ama ekrana yazılmadı.
 - RiderMenu'de constructor'ı unuttum; readonly field'a hiç değer verilmiyordu.
+
+---
+
+## Gün 7 - 06-07.12.2026
+
+**Ne yaptım:**
+- SuitabilityMenu sınıfını Menus klasöründe yazdım: field'lar, constructor, Show.
+- Uygunluk menüsünü ana menüye 3. seçenek olarak bağladım (1 - Binici ve atı kontrol et, 2 - Biniciye uygun atları listele, 0 - Ana menüye dön).
+- Services klasörünü oluşturup MatchingService sınıfını yazdım: IsWeightSuitable ve IsLevelSuitable metotları.
+- MatchingService'i SuitabilityMenu'ye constructor ile verdim; Program.cs'de servisi oluşturup menüye gönderdim.
+
+**Ne öğrendim:**
+- Menü konuşur, servis düşünür, depo saklar: Kullanıcıyla konuşma menünün, karar verme servisin, kayıtları tutma deponun işidir.
+- Uygunluk kuralları: Binicinin kilosu atın kilosunun %20'sini geçmemeli (ponyler dahil). Binicinin seviyesi atın seviyesine eşit ya da yüksek olmalı.
+- Enum'lar arka planda sayı olduğu için >= ile karşılaştırılabilir (Beginner < Intermediate < Advanced). Gün 1'de öğrendiğim "enum sırası önemlidir" kuralını burada kullandım.
+- Bool döndüren metot bir soruya evet/hayır cevabı verir: "Bu binici bu ata uygun mu?"
+- Bir constructor birden fazla bağımlılık alabilir: SuitabilityMenu hem iki depoyu hem servisi alıyor.
+- Başka klasördeki bir sınıfı kullanmak için dosyanın başına o klasörün namespace'i using ile eklenir.
+ 
+
+**Sıradaki adım:**
+- Menüdeki 1 ve 2 numaralı seçeneklerin içini MatchingService ile doldurmak.
+- Binici kilosu için 90 kg üst sınırını eklemek.
